@@ -17,6 +17,7 @@ export default function Hero() {
         // fill bilden fyller hela sektionen
         fill
         alt="Konsertpublik"
+        loading="eager"
       />
 
 
@@ -48,7 +49,7 @@ export default function Hero() {
 
           <a
             className="rounded-xl border border-teal-400 px-8 py-4 font-bold uppercase text-teal-400 transition hover:scale-105 hover:bg-teal-400/20"
-            href="#"
+            href="/about"
           >
             Om oss
           </a>

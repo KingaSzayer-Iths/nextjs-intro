@@ -3,14 +3,42 @@ import Hero from "@/components/Hero";
 // import Hero from "../components/Hero";
 // Importerar Header-komponenten
 import Header from "../components/Header";
-import data from "@/data/characters.json";
+// import data from "@/data/characters.json";
+
+// Importerar funktionen som hämtar karaktärer från API
+import { getCharactersREST } from "@/data/characters";
 import Image from "next/image";
+import CharacterCard from "@/components/CharacterCard";
 
 
 // Startsidan
-export default function Home() {
-  console.log(data)
+export default async function Home({
+  searchParams,
+}: {
+  // Hämtar page och limit från URLen
+  searchParams: Promise<{ page?: string; limit?: string }>;
+}) {
+
+// Hämtar page o limit från URLen
+const {page, limit} = await searchParams; 
+// Omvandlar page till nummer. Finns page -> gör om till nummer, finns inte -> använd 1
+const currentPage = page ? Number(page) : 1;
+// Omvandlar limit till nummer
+const currentLimit = limit ? Number(limit) : 10;
+
   // const { page, pages, items: characters } = data;
+  
+  //Hämtar karaktärerna från APIet
+// const data = await getCharactersREST();
+
+// Hämtar valt antal karaktärer
+const data = await getCharactersREST(currentPage, currentLimit);
+
+// console.log(data);
+// console.log(currentPage);
+console.log(currentLimit);
+
+
   return (
     // Huvudinnehåll
     <main>
@@ -26,20 +54,13 @@ export default function Home() {
         </p>
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(26ch,1fr))] gap-4 my-8">
           {data.items.map((char) => (
-            <li
-              // identifiera varje element i listan
-              key={char.id}
-              className="flex flex-col gap-2 rounded-xl bg-zinc-950 p-2 text-zinc-200"
-            >
-              {/* om karaktären har en bild visa bilden. Annars visas inget(om image är null) */}
-              {char.image && <img src={char.image} alt={char.name} />}
-
-              {/* Visar karaktärens namn */}
-              <h3 className="text-lg font-bold">{char.name}</h3>
-            </li>
-          ))}
+            <CharacterCard
+              key={char.id} 
+              character={char}
+            />
+          ))
+          }
         </ul>
-
       </section>
     </main>
   );

@@ -13,7 +13,7 @@ const links = [
 export default function Header() {
   return (
     // Huvudmeny
-    <header className="absolute left-0 top-0 z-20 w-full px-6 py-6">
+    <header className="absolute left-0 top-0 z-20 w-full border-b border-zinc-600 px-6 py-3 backdrop-blur-lg">
       <nav className="mx-auto flex max-w-6xl items-center justify-between">
         {/* Logga */}
         <Link href="/" className="text-xl font-extrabold text-white">
